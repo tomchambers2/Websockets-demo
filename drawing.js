@@ -29,6 +29,7 @@ function fireItem(x,y) {
 	circle.fillColor = 'black';
 	circle.velocityY = 10;
 	circle.velocityX = 10;
+	circle.zDistance = 0;
 	circle.angle = currentPosition.z;
 	circle.angleX = currentPosition.x;
 	circles.push(circle);
@@ -37,7 +38,7 @@ function fireItem(x,y) {
 function onFrame() {
 	for (var i = 0;i<circles.length;i++) {
 		//gravity
-		circles[i].velocityY -= 0.6;
+		circles[i].velocityY -= 0.3;
 
 		//new position = movement/velocity *
 		var zRadians = circles[i].angle * (Math.PI / 180);
@@ -49,6 +50,10 @@ function onFrame() {
 		//moveY = Math.cos(zRadians) * circles[i].velocity;
 
 		moveY = height;
+
+		//moveZ = height / Math.tan(zRadians);
+		//console.log(moveZ);
+		circles[i].scale(0.99)
 
 		circles[i].position.x -= moveX;
 		circles[i].position.y -= moveY;
